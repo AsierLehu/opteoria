@@ -109,17 +109,18 @@ Entre los lotes que están en M1, el de **menor índice en M2** es P1, con índi
 
 Como las dos máquinas no tardan lo mismo, hay que pasar las horas de una a otra con la relación de P1: 2 h en M1 equivalen a 2,5 h en M2.
 
-La cantidad a enviar es la menor de estas tres (hay que ver que no sobrepase ninguno de estos límites):
+La cantidad a enviar es la menor de estas tres (hay que ver que no sobrepase ninguno de estos límites,m a la que lo piensas le ves el sentido a estos límites):
 
 - **A. La Sobrecarga de la máquina sobrecargada (M1):** 4 h en M1, que en M2 serían 4 × 2,5 / 2 = **5 h**.
-- **B. Carga total de P1:** 2 h en M1, que en M2 son 2 × 2,5 / 2 = 2,5 h.
-- **C. Lo que admite M2:** 4 h ociosas en M2, que en M1 equivalen a 4 × 2 / 2,5 = 3,2 h.
+- **B. Carga total de P1, es decir, todo lo que se produce de P1:** 2 h en M1, que en M2 son 2 × 2,5 / 2 = **2,5 h**.
+- **C. Lo que admite M2:** 4 h ociosas en M2, que en M1 equivalen a 4 × 2 / 2,5 = **3,2 h**.
 
-El tope más restrictivo es **B**: P1 cabe entero en M2. Se traslada todo P1.
+El tope más restrictivo es **B**, así que se traspasa, quedando la tabla de la segunda asignación así:
 
 | | M1 | M2 |
 | --- | ---: | ---: |
 | P1 | 0 | 2,5 |
+| ... | ... | ... |
 | Carga asignada | 10 | 6,5 |
 | Capacidad disponible | 8 | 8 |
 | Desviación | −2 | 1,5 |
@@ -142,31 +143,51 @@ El tope más restrictivo es **C**. Se pasan a M2 **1 h** de trabajo de P5 medido
 | --- | ---: | ---: |
 | P1 | 0 | 2,5 |
 | P5 | 1 | 1,5 |
+| ... | ... | ... |
 | Carga asignada | 9 | 8 |
 | Capacidad disponible | 8 | 8 |
 | Desviación | −1 | 0 |
 
-M2 queda justa y M1 sigue 1 h por encima de 8 h. Sin **hora extra** en M1 no se puede terminar la jornada.
+M2 queda sin tiempo ocioso y M1 sigue 1 h por encima de 8 h. Sin **hora extra** en M1 no se puede terminar la jornada.
+ES DECIR ES IMPOSIBLE FABRICAR TODOS LOS PRODUCTOS SIN AÑADIR HORAS EXTRA O ALGUNA OTRA SOLUCIÓN.
 
 ## 12.4. Secuenciación
 
-Orden de los trabajos en cada centro (ligado al **atasco**). Enumerar n! (1 máquina) o (n!)^m (job shop) es inviable. Óptimos: pocos problemas y tamaños pequeños; el resto, **heurísticos**.
+La secuenciación decide el **orden** en que se hacen los trabajos en cada centro. Importa porque los recursos son limitados: si se elige mal el orden, se forman colas y **atascos**.
 
-Objetivos (a menudo contrapuestos): minimizar **flujo / Cmax** vs cumplir **fechas de entrega**.
+Probar todas las secuencias posibles no es práctico. Por eso hay dos caminos. Los métodos **óptimos** dan la mejor secuencia, pero solo existen para pocos problemas y para tamaños pequeños. En el resto se usan métodos **heurísticos**, que dan una buena secuencia aproximada.
 
-*(12.4.1 terminología y 12.4.2 reglas de prioridad: no entran.)*
+Al evaluar una secuencia se miran sobre todo dos objetivos, que a menudo chocan entre sí:
+
+- Minimizar el **tiempo de flujo**, es decir, el tiempo que un trabajo permanece en el taller, y con él el **Cmax**, instante en que termina el último trabajo.
+- Cumplir las **fechas de entrega**, evitando que los trabajos acaben tarde.
+
 
 ### 12.4.3. Taller de flujo
 
-**Johnson (n piezas, 2 máquinas, n/2/F/Cmax).** Óptimo para minimizar el fin del último trabajo en M2.
+En el taller de flujo todas las piezas pasan por las máquinas en el mismo orden.
 
-1. Coger el **menor** tiempo de la tabla (M1 o M2; empate: cualquiera).
-2. Si es de **M1**, al **principio** de lo que queda; si es de **M2**, al **final**.
-3. Quitar el pedido y repetir.
+### Johnson
 
-Ejemplo: M1 = (5, 1, 9, 3, 10), M2 = (2, 6, 7, 8, 4) → **P2 – P4 – P3 – P5 – P1**.
+Johnson resuelve el caso de **n piezas y 2 máquinas** (`n/2/F/Cmax`). Es óptimo para minimizar el instante en que termina el último trabajo en M2.
 
-**CDS** (Campbell–Dudeck–Smith, 1970): Johnson extendido a M > 2. Para cada k = 1…M−1:
+1. Se coge el **menor** tiempo de toda la tabla, esté en M1 o en M2. Si hay empate, vale cualquiera.
+2. Si ese tiempo es de **M1**, la pieza se coloca antes de todas las que faltan por añadir. Si es de **M2**, se coloca después de todas las que faltan por añadir. Es decir, la primera pieza que tomemos de M1 irá siempre la primera.
+3. Se quita esa pieza y se repite hasta ordenarlas todas.
+
+**Ejemplo.** Tiempos: M1 = (5, 1, 9, 3, 10) y M2 = (2, 6, 7, 8, 4) para P1 a P5.
+
+- El menor tiempo es 1, de P2 en M1, así que P2 va la primera.
+- El siguiente menor es 2, de P1 en M2, así que P1 va la última.
+- Luego 3, de P4 en M1, así que P4 va detrás de P2.
+- Luego 4, de P5 en M2, así que P5 va delante de P1.
+- Queda P3 en el hueco central.
+
+La secuencia es **P2 – P4 – P3 – P5 – P1**.
+
+### CDS
+
+CDS (Campbell, Dudeck y Smith, 1970) extiende Johnson a un taller de flujo con **más de 2 máquinas**. Para cada valor `k = 1, …, M−1` se inventan dos máquinas ficticias:
 
 $$
 T(1,i,k) = \sum_{j=1}^{k} P_{ij}
@@ -176,24 +197,103 @@ $$
 T(2,i,k) = \sum_{j=M-k+1}^{M} P_{ij}
 $$
 
-Johnson sobre esos dos “máquinas”; se elige el k de **menor Cmax**.
+`T(1,i,k)` suma los tiempos de la pieza i en las k primeras máquinas. `T(2,i,k)` suma los tiempos en las k últimas. 
 
-**Palmer (1965):** prioridad a quien el tiempo **crece** de una máquina a la siguiente.
+Sobre esas dos columnas se aplica Johnson y se calcula el Cmax real de esa secuencia. Se elige el k que dé el **menor Cmax**.
+Es decir tomamos las 2 columnas de k=1 y lo tomamos como si fueran los tiempos y aplicamos el algoritmo Jhonson. Luego lo mismo para k=2 y demás.
+
+**Ejemplo.** Tres piezas y tres máquinas:
+
+| | M1 | M2 | M3 |
+| --- | ---: | ---: | ---: |
+| P1 | 3 | 2 | 1 |
+| P2 | 1 | 4 | 2 |
+| P3 | 2 | 1 | 3 |
+
+Para `k = 1`, las máquinas ficticias son M1 y M3. Johnson nos da la secuencia **P2 – P3 – P1**, con Cmax = 11.
+
+Para `k = 2`, la primera ficticia suma M1+M2 y la segunda suma M2+M3: P1 queda (5, 3), P2 queda (5, 6) y P3 queda (3, 4). Johnson da la secuencia **P3 – P2 – P1**, con Cmax = 10.
+
+Se elige la secuencia de `k = 2`, porque 10 es menor que 11.
+
+### Palmer
+
+Palmer sirve para **n piezas y más de 2 máquinas**. Da más prioridad a las piezas cuyo tiempo **baja** al avanzar de máquina, y menos prioridad a las piezas cuyo tiempo **sube**. El índice de cada pieza es:
 
 $$
 SI_i = \sum_{j=1}^{M} (M - 2j + 1)\, P_{ij}
 $$
 
-### 12.4.4. Taller general, dos máquinas (n/2/J/Cmax)
+Se ordenan las piezas de **mayor a menor** índice `SI`.
 
-Único job shop con procedimiento **óptimo**. Partir en:
+**Ejemplo.** 
 
-- {A}: solo M1  
-- {B}: solo M2  
-- {AB}: M1 luego M2  
-- {BA}: M2 luego M1  
+| | M1 | M2 | M3 | SI |
+| --- | ---: | ---: | ---: | ---: |
+| P1 | 4 | 2 | 1 | 6 |
+| P2 | 1 | 3 | 5 | −8 |
+| P3 | 2 | 2 | 2 | 0 |
 
-{AB} y {BA} se ordenan con **Johnson**. {A} y {B}: orden irrelevante para Cmax.
+El orden de Palmer es **P1 – P3 – P2**: primero la pieza que empieza lenta y acaba rápida, y al final la que empieza rápida y acaba lenta.
 
-- M1: {AB} → {A} → {BA}  
-- M2: {BA} → {B} → {AB}  
+### 12.4.4. Taller general, dos máquinas
+
+### Jackson para taller general de dos máquinas
+
+En el taller general, o job shop, cada trabajo puede tener su propia ruta. El caso de **dos máquinas** (`n/2/J/Cmax`) es el único taller general con procedimiento **óptimo**. Los trabajos se parten en cuatro grupos:
+
+- **{A}:** solo pasan por M1.
+- **{B}:** solo pasan por M2.
+- **{AB}:** primero M1 y después M2.
+- **{BA}:** primero M2 y después M1.
+
+{AB} se ordena con Johnson usando los tiempos (M1, M2). {BA} se ordena con Johnson usando los tiempos al revés, (M2, M1), porque esos trabajos empiezan en M2. El orden interno de {A} y de {B} no cambia el Cmax.
+
+Después se monta una secuencia distinta en cada máquina, sin alterar el orden ya fijado dentro de cada grupo:
+
+- En **M1:** primero {AB}, después {A} y por último {BA}.
+- En **M2:** primero {BA}, después {B} y por último {AB}.
+
+**Ejemplo.**
+
+| Trabajo | Ruta | Tiempo en M1 | Tiempo en M2 |
+| --- | --- | ---: | ---: |
+| A1 | solo M1 | 3 | — |
+| B1 | solo M2 | — | 2 |
+| AB1 | M1 → M2 | 2 | 4 |
+| AB2 | M1 → M2 | 5 | 1 |
+| BA1 | M2 → M1 | 2 | 3 |
+| BA2 | M2 → M1 | 4 | 1 |
+
+Johnson en {AB} deja **AB1 – AB2**, porque AB2 tarda solo 1 en M2 y debe ir al final. Johnson en {BA}, mirando primero M2, deja **BA2 – BA1**, porque BA2 tarda solo 1 en M2 y debe ir al principio.
+
+Las secuencias quedan así:
+
+- **M1:** AB1 – AB2 – A1 – BA2 – BA1
+- **M2:** BA2 – BA1 – B1 – AB1 – AB2
+
+
+### Cmax
+
+El **Cmax** es el instante en que termina el **último** trabajo de la secuencia. También se llama tiempo total de fabricación o *makespan*. No es la suma de todos los tiempos: hay esperas, porque una máquina puede estar ocupada y un trabajo puede tener que esperar a que acabe su operación anterior.
+
+Se usa cuando el objetivo es **acabar todo el lote lo antes posible**. En la notación, la última letra lo indica:
+
+**Ejemplo.** Tres piezas, dos máquinas y la secuencia **P3 – P2 – P1**. Los tiempos de proceso son:
+
+| | M1 | M2 |
+| --- | ---: | ---: |
+| P1 | 3 | 2 |
+| P2 | 2 | 4 |
+| P3 | 1 | 3 |
+
+El calendario se monta con las máquinas a la izquierda y las órdenes arriba, en el orden de la secuencia. Cada celda indica solo el instante de **fin**:
+
+| | P3 | P2 | P1 |
+| --- | ---: | ---: | ---: |
+| M1 | 1 | 3 | 6 |
+| M2 | 4 | 8 | 10 |
+
+En M1 las piezas se encadenan sin espera. En M2, P3 puede empezar en 1, justo al salir de M1. P2 sale de M1 en 3, pero M2 sigue ocupada hasta 4, así que espera y termina en 8. P1 sale de M1 en 6, pero M2 sigue ocupada hasta 8, así que termina en 10.
+
+El último trabajo acaba en el instante 10, así que **Cmax = 10**.
