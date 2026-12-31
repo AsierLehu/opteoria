@@ -66,6 +66,8 @@ El PMP se puede orientar a:
 - **Módulos / montaje sobre pedido:** programar **módulos**. Ej.: motocicletas, autos, TVs, comida rápida.
 - **Fabricación para stock (MTS):** programar el **producto acabado** (muchos terminados, pocos inputs). Ej.: pan, embotelladoras.
 
+![Tipos de empresas de fabricación (Figura 9.1)](img/tema9.png)
+
 ## 9.5. Lista de materiales (BOM)
 
 Estructura del producto: componentes y **cantidades**.
@@ -74,15 +76,35 @@ Ejemplo: A = 1 B + 1 D; D = 4 B + 1 C; B = 1 C + 2 E.
 
 Los códigos van por **nivel**. El terminado A es nivel 0. Si un componente sale en varios sitios, se pone en el **nivel más bajo**. B aparece bajo A y bajo D → nivel **2** (D está en 1).
 
+![Estructura del producto A](img/tema9%202.png)
+
 ### 9.5.1. Listas modulares
 
 Los módulos **no** se venden: son **semielaborados**. Facilita el PMP: 15.000 productos finales hechos con 25 módulos → se lanza PMP **por módulo**, no por cada referencia de venta.
 
 ## 9.6. Disponible para pedidos (DPP / ATP)
 
-Permite **comprometer** entregas de forma rápida y realista.
+El **DPP (Disponible para Pedidos)** indica cuántas unidades podemos **comprometer con clientes concretos** en cada periodo sin depender de la demanda prevista. Se utiliza para aceptar o rechazar pedidos reales de forma rápida.
 
-Ejemplo: lote 60; stock inicial 56; **no rotura**. En cada semana se usa el **máximo** de pronóstico y pedidos.
+No es lo mismo que el stock disponible para el pronóstico: este último puede contener unidades reservadas solo como previsión, mientras que el DPP muestra las unidades que aún pueden repartirse entre pedidos confirmados.
+
+**Diferencia entre pronóstico y pedidos reales:**
+
+- **Pronóstico:** estimación de la demanda futura. Se usa para calcular el PMP y el stock previsto.
+- **Pedidos:** demanda confirmada por clientes. Solo los pedidos se restan del DPP.
+
+Por tanto, el pronóstico sirve para anticipar producción, pero no debe usarse para reservar unidades como si fueran ventas ya comprometidas.
+
+### Ejemplo
+
+Datos:
+
+- Stock inicial: **56 unidades**.
+- Lote fijo de producción: **60 unidades**.
+- Cuando se decide producir, se usa un PMP de 60.
+- Se considera cada semana como un intervalo hasta que llegue el siguiente lote del PMP.
+
+En cada semana se usa el **máximo** entre el pronóstico y los pedidos para calcular la evolución del stock y comprobar que no existe rotura:
 
 | Semana | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -93,17 +115,46 @@ Ejemplo: lote 60; stock inicial 56; **no rotura**. En cada semana se usa el **m�
 | DPP | 9 | | 6 | | | 29 | | 32 | | 20 | | |
 | DPP acum. | 9 | 9 | 15 | 15 | 15 | 44 | 44 | 76 | 76 | 96 | 96 | 96 |
 
-El **DPP se calcula solo con pedidos** (no con el pronóstico):
+Por ejemplo, en la semana 1:
 
-- Semana 1: 56 − pedidos hasta el PMP de la 3 (24+23=47) → **9** comprometibles.
-- PMP de 60 en la 3 hasta el de la 6: pedidos 17+22+15=54 → **6**.
-- PMP de la 6 hasta el de la 8: pedidos 14+17=31 → **29**.
-- Igual en el resto.
+```text
+32 = 56 - máximo(22 pronosticadas, 24 pedidas)
+```
 
-Pedidos que entran en semanas intermedias:
+En la semana 3 entra un lote de 60. Antes de recibirlo quedan 7 unidades, por lo que:
 
-- 5 ud para semana 1 → sí (DPP 1 pasa de 9 a 4).
-- 3 ud para semana 2 → sí (DPP 1 pasa a 1).
-- 25 ud para semana 6 → sí (DPP 6 pasa de 29 a 4).
+```text
+47 = 7 - máximo(20 pronosticadas, 17 pedidas) + 60
+```
 
-Usar **stock y DPP**: no se promete al cliente lo que **no se puede cumplir**.
+El cálculo se repite semana a semana. Si el resultado fuera negativo, habría **rotura** y habría que adelantar o aumentar el PMP.
+
+### Cálculo del DPP
+
+El DPP se calcula tomando como punto de inicio el stock inicial o la llegada de un lote del PMP. En cada intervalo se resta a esas unidades la suma de los pedidos reales hasta antes del siguiente lote:
+
+```text
+DPP = stock/lote disponible - pedidos reales acumulados en ese intervalo
+```
+
+El pronóstico no entra en esta operación.
+
+- **DPP semana 1:** 56 unidades iniciales menos los pedidos hasta el lote de la semana 3:
+  24 + 23 = 47 pedidos → 56 − 47 = **9**.
+- **DPP semana 3:** 60 unidades del lote menos los pedidos desde la semana 3 hasta antes del lote de la semana 6:
+  17 + 22 + 15 = 54 → 60 − 54 = **6**.
+- **DPP semana 6:** 60 − (14 + 17) = **29**.
+- **DPP semana 8:** 60 − (16 + 12) = **32**.
+- **DPP semana 10:** 60 − (16 + 13 + 11) = **20**.
+
+Los intervalos sin PMP propio no tienen una cifra nueva de DPP, aunque el DPP acumulado sí permite saber cuántas unidades quedan comprometibles en total hasta ese momento.
+
+### Uso al aceptar pedidos
+
+Al recibir un pedido hay que restarlo del DPP del intervalo al que pertenece:
+
+- Pedido de 5 unidades en la semana 1: 9 − 5 = **4** restantes en el DPP de la semana 1.
+- Pedido de 3 unidades en la semana 2: también pertenece al primer intervalo, que pasa de 9 a 6 y después a **1** si se aceptan ambos pedidos.
+- Pedido de 25 unidades en la semana 6: pertenece al intervalo del lote de la semana 6; 29 − 25 = **4** restantes.
+
+Si un pedido supera el DPP disponible en su intervalo, no se debe comprometer la entrega sin revisar stock, capacidad y posible adelanto de producción.
