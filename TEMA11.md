@@ -1,7 +1,3 @@
-# Resumen — Tema 11: Planificación de la capacidad
-
-*Fuente: Patxi Ruiz de Arbulo López (2009), **Fundamentos de Diseño de Sistemas Productivos y Planificación de la Producción** (UPV/EHU).*
-
 ## 11.1. Introducción
 
 El PMP hay que **comprobarlo** con los recursos. Cuatro métodos:
@@ -13,11 +9,10 @@ El PMP hay que **comprobarlo** con los recursos. Cuatro métodos:
 
 El mejor es el **CRP**. *(Factores globales y listas de capacidad: no entran.)*
 
-## 11.4. CRP – MRP II
+## 11.4. CRP o MRP II
 
 Usa **toda** la información del MRP: lotes, stocks, lead times.
 
-Los métodos anteriores, para 3 ud de A, pedirían 33 de C y 33 de D aunque hubiera 40 de C en stock; y fabrican componente y final **en el mismo periodo**. El CRP no.
 
 Entradas:
 
@@ -26,9 +21,38 @@ Entradas:
 
 ### 11.4.1. Ejemplo 1
 
-TLO (cantidades por día) × tiempos hombre por estación → **carga** (matriz 4×5).
+**TM, UT, PC, SA, AM y TD** son códigos de artículos. La **TLO** indica cuántas unidades de cada uno se lanzan cada día. La tabla de **tiempos hombre** indica cuánto tiempo de operario consume **una** unidad en cada estación (0 = no pasa por esa estación).
 
-Donde la carga supera la capacidad: problemas de CRP. Acciones típicas:
+Tabla de lanzamiento de órdenes de producción (TLO):
+
+| | TM | UT | PC | SA | AM | TD |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Lunes | 50 | 40 | 40 | 0 | 120 | 70 |
+| Martes | 90 | 130 | 160 | 160 | 160 | 160 |
+| Miércoles | 125 | 160 | 0 | 0 | 0 | 0 |
+| Jueves | 160 | 0 | 0 | 0 | 0 | 0 |
+
+Tabla de tiempos hombre:
+
+| | Estación 1 | Estación 2 | Estación 3 | Estación 4 | Estación 5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| TM | 0 | 0 | 0 | 0 | 1 |
+| UT | 0 | 0 | 0 | 10 | 2 |
+| PC | 8 | 0 | 0 | 0 | 0 |
+| SA | 0 | 5 | 0 | 0 | 0 |
+| AM | 0 | 2 | 0 | 0 | 0 |
+| TD | 0 | 0 | 18 | 0 | 0 |
+
+Se multiplican las dos matrices (4×6 × 6×5) y sale la **carga** 4×5: tiempo requerido en cada estación y cada día.
+
+| | Estación 1 | Estación 2 | Estación 3 | Estación 4 | Estación 5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Lunes | 320 | 240 | 1260 | 400 | 130 |
+| Martes | 1280 | 1120 | 2880 | 1300 | 350 |
+| Miércoles | 0 | 0 | 0 | 0 | 445 |
+| Jueves | 0 | 0 | 0 | 0 | 160 |
+
+De aquí sacamos de conclusión que hay un desequilibrio fuerte y que podríamos llegar a superar la capacidad. Acciones típicas para solventar esto:
 
 - Replantear el MRP: pasar carga de periodos fuertes a flojos.
 - Más **turnos** puntuales.

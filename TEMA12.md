@@ -1,89 +1,152 @@
-# Resumen — Tema 12: Programación de la producción (operations scheduling)
-
-*Fuente: Patxi Ruiz de Arbulo López (2009), **Fundamentos de Diseño de Sistemas Productivos y Planificación de la Producción** (UPV/EHU).*
-
 ## 12.1. Introducción
 
-Programación de operaciones (Delfosse): **¿Dónde? ¿Cuándo? ¿Cómo? ¿Quién?**
-
-- Dónde: Ingeniería / **hoja de ruta**.
-- Cómo: métodos / **hoja de operaciones**.
-- Quién: asignación de personas a puestos.
-- Cuándo: el **MRP** da cantidades por periodo (días/semanas), pero **no** el instante de cada operación.
+Programación de operaciones : **¿Dónde? ¿Cuándo? ¿Cómo? ¿Quién?**
 
 Quedan: **asignación/carga** de máquinas y operarios, y **secuencia** en cada puesto.
 
 ## 12.2. Sistemas de fabricación intermitente
 
-Los productos pasan por centros en **lotes** (pedidos o agrupaciones). Diversidad, flexibilidad, cambios caros, mucho **WIP**, mano de obra cualificada, programación compleja.
+Los productos pasan por centros en **lotes** (pedidos o agrupaciones). 
+Los sistemas de Fabricación intermitente, pueden dividirse en dos tipos de sistemas:
 
-1. **Taller de trabajo / mecánico:** centros por **función**, contra pedido, layout funcional (mecanizado).
-2. **Taller de flujo:** centros en **serie**, a menudo contra almacén, layout por producto (pintura).
+1. **Taller de trabajo / mecánico:** centros por **función**, contra pedido, layout funcional.
+2. **Taller de flujo:** centros en **serie**, a menudo contra almacén, layout por producto.
 
 ### 12.2.1. Etapas
 
-Planificar y controlar medios y trabajos a **muy corto plazo**: fechas del MRP, no saturar centros, WIP bajo.
 
 1. Programación  
 2. Lanzamiento  
 3. Control  
 
-### 12.2.2. Programación
-
-Asignar trabajo a un medio y fijar **orden y momento**. Criterios: **nivel de servicio** (fechas) y **costes**.
-
-Fases: OF del MRP → CRP a capacidad infinita → programación más detallada (el CRP es aproximado) → mano de obra y máquina vs capacidad → reasignar / extras / retrasar lo menos prioritario → **secuenciar** en cada máquina → programa a **capacidad finita** (inicio/fin de cada operación).
-
-### 12.2.3. Lanzamiento
-
-Ordenar al operario ejecutar la OF (planos, utillaje, instante del programa).
-
-### 12.2.4. Control
-
-El sistema físico informa del **avance**.
-
 ## 12.3. Carga o asignación
 
-- **Finita:** respeta la capacidad del CT.
+procedimientos de carga o asignación se clasifican en finitos e infinitos:
+- **Finita:** respeta la capacidad del Centro de Trabajo (CT).
 - **Infinita:** asigna sin mirar capacidad.
 
 Hace falta: orden de operaciones, estándares de tiempo, utillaje y materiales.
 
 ### 12.3.1. Métodos
 
-- Asignación biunívoca: **húngaro**.
-- Asignación general con capacidad, **sin** partir OF: **índices**.
-- Igual **con** división de OF: **índices**.
+Son formas distintas de repartir órdenes de fabricación entre centros de trabajo.
 
-### 12.3.2. Índices sin división
+**CREO QUE ESTO NO LO HEMOS DADO, EN LOS EJERCICIOS AL MENOS NO SE USA NI MENCIONA**
 
-Heurístico. Primero solución “óptima” **sin** capacidad; si no es factible, se quitan sobrecargas.
+- Asignación biunívoca: **húngaro**. Cada orden va a un solo centro, y cada centro recibe una sola orden.
 
-Índice de tiempo de la OF i en el centro k:
+- Asignación general con capacidad, **sin** partir OF: **índices**. Un centro sí puede recibir varias órdenes
+- Igual **con** división de OF: **índices**. Es el mismo problema que el anterior pero una orden sí se puede partir entre varios centros.
+
+
+**IMPORTANTE** Lo que se ve en el ejemplo de justo abajo es el que vimos en clase y corresponde al "método de los índices con división de órdenes de fabricación (OF)" es decir cuando un centro de trabajo (CT) puede recibir varias OF y estas además se pueden partir.
+Es el punto 12.3.3, en el ejemplo está explicado de forma algo liosa pero es lo mismo que en el ejemplo de abajo.
+
+### EJEMPLO QUE VIMOS EN CLASE
+![Enunciado ej 1 tema 12, pagina 217](img\tema12.png)
+
+
+Se van a mecanizar 7 lotes de piezas distintas en una jornada de **8 h**. Hay dos máquinas, M1 y M2, y cualquier lote puede hacerse en cualquiera de ellas. Se permite **partir** órdenes. El objetivo es asignar la carga y, si no cabe en 8 h, ver si hace falta un turno extra. Cada máquina tarda un tiempo distinto en fabricar cada pieza.
+
+Los tiempos por unidad y por lote son estos:
+
+| | Lote | M1 (h/ud) | M2 (h/ud) | M1 (h/lote) | M2 (h/lote) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| P1 | 10 | 0,2 | 0,25 | 2 | 2,5 |
+| P2 | 20 | 0,2 | 0,3 | 4 | 6 |
+| P3 | 20 | 0,1 | 0,2 | 2 | 4 |
+| P4 | 10 | 0,3 | 0,2 | 3 | 2 |
+| P5 | 10 | 0,2 | 0,3 | 2 | 3 |
+| P6 | 20 | 0,2 | 0,1 | 4 | 2 |
+| P7 | 10 | 0,2 | 0,4 | 2 | 4 |
+
+#### 1. Índices de tiempo
+
+PARA P1 EN M1:
+P1 (el lote de 10 unidades) tarda 2 h en M1 y 2,5 h en M2.
+
+Se toma el tiempo que tarda M1 en P1, se resta el menor entre el tiempo en M1 y M2, y se divide entre el mínimo. 
+Siempre quedará 0 en la máquina más rápids y un valor positivo en la máquina más lenta.
 
 $$
-I_{tik} = \frac{T_{ik} - T_{i\min}}{T_{i\min}}
+I_{Mk} = \frac{t_{Mk} - t_{\min}}{t_{\min}}
 $$
 
-Índice de coste:
+| | Índice en M1 | Índice en M2 |
+| --- | ---: | ---: |
+| P1 | 0 | 0,25 |
+| P2 | 0 | 0,5 |
+| P3 | 0 | 1 |
+| P4 | 0,5 | 0 |
+| P5 | 0 | 0,5 |
+| P6 | 1 | 0 |
+| P7 | 0 | 1 |
 
-$$
-I_{cik} = \frac{C_{ik} - C_{i\min}}{C_{i\min}}
-$$
 
-(T y C incluyen preparación si la hay.)
+#### 2. Primera asignación
 
-Asignación inicial: cada OF al CT con índice **0**. Si hay sobrecarga: mover el trabajo de menor índice a un CT **ocioso** que quede factible. Repetir.
+Cada lote se asigna a la máquina con índice 0 (la más eficiente), sin mirar todavía la capacidad. Y se hace la siguiente tabla, en la que ponemos cuanto tiempo consume fabricar eso en la máquina:
 
-### 12.3.3. Índices con división
+| | M1 | M2 |
+| --- | ---: | ---: |
+| P1 | 2 | |
+| P2 | 4 | |
+| P3 | 2 | |
+| P4 | | 2 |
+| P5 | 2 | |
+| P6 | | 2 |
+| P7 | 2 | |
+| Carga asignada | 12 | 4 |
+| Capacidad disponible | 8 | 8 |
+| Desviación | −4 | 4 |
 
-Misma idea, pero se puede **partir** una OF. Al CT ocioso se manda el mínimo de: lo que hace falta para quitar sobrecarga; toda la OF; lo que cabe en el ocioso.
+M1 está sobrecargada 4 h y M2 tiene 4 h ociosas, así que la asignación **no es factible**.
 
-Dividir suele bajar el coste de proceso, pero **no cuenta preparaciones** extra: en la práctica puede ser infactible.
+#### 3. Primer traslado: P1 de M1 a M2
 
-### 12.3.4. Índice de coste vs tiempo
+Vamos a la tabla de índices de tiempo.
+Entre los lotes que están en M1, el de **menor índice en M2** es P1, con índice 0,25. Se intenta pasar P1 a M2.
 
-Con índice de **coste** puede no quedar CT ocioso y sí sobrecarga (capacidad muy justa). Entonces conviene índice de **tiempo** (más chance de factible, a veces más caro). Hay que fijar el objetivo: coste directo vs capacidad.
+Como las dos máquinas no tardan lo mismo, hay que pasar las horas de una a otra con la relación de P1: 2 h en M1 equivalen a 2,5 h en M2.
+
+La cantidad a enviar es la menor de estas tres (hay que ver que no sobrepase ninguno de estos límites):
+
+- **A. La Sobrecarga de la máquina sobrecargada (M1):** 4 h en M1, que en M2 serían 4 × 2,5 / 2 = **5 h**.
+- **B. Carga total de P1:** 2 h en M1, que en M2 son 2 × 2,5 / 2 = 2,5 h.
+- **C. Lo que admite M2:** 4 h ociosas en M2, que en M1 equivalen a 4 × 2 / 2,5 = 3,2 h.
+
+El tope más restrictivo es **B**: P1 cabe entero en M2. Se traslada todo P1.
+
+| | M1 | M2 |
+| --- | ---: | ---: |
+| P1 | 0 | 2,5 |
+| Carga asignada | 10 | 6,5 |
+| Capacidad disponible | 8 | 8 |
+| Desviación | −2 | 1,5 |
+
+M1 sigue sobrecargada 2 h y M2 solo tiene 1,5 h libres, así que todavía **no es factible**.
+
+#### 4. Segundo traslado: parte de P5 de M1 a M2
+
+Los menores índices en M2 entre los lotes que siguen en M1 son P2 y P5, ambos con índice 0,5. En clase se elige **P5**.
+
+La relación de P5 es 2 h en M1 por 3 h en M2.
+
+- **A. Sobrecarga de M1:** 2 h en M1, que en M2 serían 2 × 3 / 2 = 3 h.
+- **B. Carga total de P5:** 2 h en M1, que en M2 son 3 h.
+- **C. Lo que admite M2:** 1,5 h ociosas en M2, que en M1 equivalen a 1,5 × 2 / 3 = 1 h.
+
+El tope más restrictivo es **C**. Se pasan a M2 **1 h** de trabajo de P5 medido en M1, que ocupan 1 × 3 / 2 = 1,5 h en M2. P5 queda partido: 1 h en M1 y 1,5 h en M2.
+
+| | M1 | M2 |
+| --- | ---: | ---: |
+| P1 | 0 | 2,5 |
+| P5 | 1 | 1,5 |
+| Carga asignada | 9 | 8 |
+| Capacidad disponible | 8 | 8 |
+| Desviación | −1 | 0 |
+
+M2 queda justa y M1 sigue 1 h por encima de 8 h. Sin **hora extra** en M1 no se puede terminar la jornada.
 
 ## 12.4. Secuenciación
 
