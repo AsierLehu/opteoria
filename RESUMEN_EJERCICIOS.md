@@ -199,3 +199,168 @@ Es la más usada. Se cambian la demanda y los recursos según un criterio, por e
 | Ene | 250 | 375 | 125 | 0 | 25 | +15 | 112500 | 6000 | 750 | 0 |
 ...
 | **Total** | | | | | | | **816000** | **10600** | **2880** | **12900** |
+
+## Tema 9. Programación maestra de la producción
+
+### **Problema de actualización del plan maestro**
+
+Se hace un PMP con el pronóstico, el stock mínimo y el lote. Cada semana el stock es el stock anterior menos el pronóstico, más el lote si esa semana hay PMP. Si el stock fuera a bajar del mínimo, se lanza un lote.
+**IMPORTANTE**: Es extraño por que en los ejercicios del siguiente tema en el PMP se pone el stock anterior menos la prevision por lo que puede quedar negativo, y se pone otra fila que es la de lanzamiento de órdenes.
+
+**El PMP y el stock se calculan con el máximo entre pronóstico y pedidos, para no entrar en rotura.**
+
+Ejemplo: stock inicial 20, stock mínimo 5 y lote de 30. 
+
+| Semana | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Pronóstico | 5 | 5 | 5 | 5 | 5 | 5 | 15 | 15 | 15 | 15 | 15 | 15 |
+| Stock (20) | 15 | 10 | 5 | 30 | 25 | 20 | 5 | 20 | 5 | 20 | 5 | 20 |
+| PMP | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 30 | 0 | 30 | 0 | 30 |
+
+Te dicen que en la semana 1 se venden 10 y el pronóstico de las semanas 2 a 6 pasa a 10. Con el PMP antiguo, en la semana 3 el stock sería −10. Se realiza este nuevo plan
+
+| Semana | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Pronóstico | 10 | 10 | 10 | 10 | 10 | 10 | 15 | 15 | 15 | 15 | 15 | 15 | 15 |
+| Stock (20) | 10 | 0 | −10 | 10 | 0 | −10 | −25 | −10 | −25 | −10 | −25 | −10 | −25 |
+| PMP | 0 | 0 | 0 | 30 | 0 | 0 | 0 | 30 | 0 | 30 | 0 | 30 | 0 |
+| Stock actualizado | 10 | 30 | 20 | 10 | 30 | 20 | 5 | 20 | 5 | 20 | 5 | 20 | 5 |
+| PMP actualizado | 0 | 30 | 0 | 0 | 30 | 0 | 0 | 30 | 0 | 30 | 0 | 30 | 0 |
+
+### **Problema de disponible para pedidos**
+
+El PMP y el stock se calculan con el máximo entre pronóstico y pedidos, para no entrar en rotura. El DPP, en cambio, solo resta pedidos reales. **Se calcula en el stock inicial o en la semana en que llega un lote: a esas unidades se les restan los pedidos hasta justo antes del siguiente lote**. 
+
+Ejemplo: stock inicial 56 y lote de 60.
+
+| Semana | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Pronóstico | 22 | 25 | 20 | 20 | 18 | 18 | 32 | 30 | 28 | 28 | 29 | 21 |
+| Pedidos | 24 | 23 | 17 | 22 | 15 | 14 | 17 | 16 | 12 | 16 | 13 | 11 |
+| Stock (56) | 32 | 7 | 47 | 25 | 7 | 49 | 17 | 47 | 19 | 51 | 22 | 1 |
+| PMP | 0 | 0 | 60 | 0 | 0 | 60 | 0 | 60 | 0 | 60 | 0 | 0 |
+| DPP | 9 |  | 6 |  |  | 29 |  | 32 |  | 20 |  |  |
+| DPP acumulado | 9 | 9 | 15 | 15 | 15 | 44 | 44 | 76 | 76 | 96 | 96 | 96 |
+
+El DPP de la semana 1 es 56 − 24 − 23 = 9: esas 9 unidades pueden comprometerse antes del lote de la semana 3. El DPP de la semana 3 es 60 − 17 − 22 − 15 = 6.
+
+## Tema 10. MRP: Material Requirements Planning
+
+### **Problema de MRP**
+
+Una empresa recibe un pedido de 70 sierras para entregarlas en la semana 9. No hay inventarios. Hay que dibujar la lista de materiales y decir cuándo y en qué cantidad se lanzan las órdenes de fabricación y de compra.
+
+| Artículo | Lead time (semanas) | Componentes |
+| --- | ---: | --- |
+| Sierra | 2 | A(2), B, C(3) |
+| A | 1 | E(3), D |
+| B | 2 | D(2), F(3) |
+| C | 2 | E(2), D(2) |
+| D | 1 | |
+| E | 1 | |
+| F | 3 | |
+
+La estructura queda así. El número entre paréntesis es cuántas unidades hacen falta de ese hijo para una unidad del padre.
+
+![Estructura de la sierra](img/tema10.png)
+
+Se empieza por el producto final, la sierra, se realiza la planificación MRP y después se baja de nivel. Como no hay stock, la necesidad neta coincide con la necesidad bruta.
+
+**Los lanzamientos de un padre son las necesidades brutas de sus hijos, multiplicadas por la cantidad de la estructura.**
+
+**Sierra**
+
+Se necesitan 70 sierras en la semana 9. El lead time es 2, así que la orden se lanza en la semana 7.
+
+| Periodo | Inicial | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Necesidades brutas | – | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 70 |
+| Entradas previstas | – | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 70 |
+| Stock final periodo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Necesidades netas | – | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 70 |
+| Lanzamiento de órdenes | – | 0 | 0 | 0 | 0 | 0 | 70 | 0 | 0 |
+
+**Nivel 1: A, B y C**
+
+El lanzamiento de 70 sierras en la semana 7 pide 140 A, 70 B y 210 C en esa misma semana.
+
+A tiene lead time 1, así que se lanza en la semana 6.
+
+| Periodo | Inicial | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Necesidades brutas | – | 0 | 0 | 0 | 0 | 0 | 140 | 0 | 0 |
+| Entradas previstas | – | 0 | 0 | 0 | 0 | 0 | 140 | 0 | 0 |
+| Stock final periodo | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Necesidades netas | – | 0 | 0 | 0 | 0 | 0 | 140 | 0 | 0 |
+| Lanzamiento de órdenes | – | 0 | 0 | 0 | 0 | 140 | 0 | 0 | 0 |
+
+Mismo proceso para el resto de componentes y niveles
+
+**Resultado**
+
+Esta tabla junta el lanzamiento de órdenes de cada artículo. Sierra, A, B y C son órdenes de fabricación. D, E y F son órdenes de compra, ya que se compran al exterior, no se fabrican.
+
+| Artículo | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Sierra | 0 | 0 | 0 | 0 | 0 | 70 | 0 | 0 |
+| A | 0 | 0 | 0 | 0 | 140 | 0 | 0 | 0 |
+| B | 0 | 0 | 0 | 70 | 0 | 0 | 0 | 0 |
+| C | 0 | 0 | 0 | 210 | 0 | 0 | 0 | 0 |
+| D | 0 | 0 | 560 | 140 | 0 | 0 | 0 | 0 |
+| E | 0 | 0 | 420 | 420 | 0 | 0 | 0 | 0 |
+| F | 210 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+## TEMA 11: FALTA
+
+## Tema 12. Programación de la producción
+
+### **Problema de asignación por índices con partición de órdenes**
+
+Se mecanizan 7 lotes en una jornada de 8 h. Cualquier lote puede hacerse en M1 o en M2, y se permite partir órdenes. Hay que asignar la carga y ver si hace falta un turno extra.
+
+| | Lote | M1 (h/lote) | M2 (h/lote) |
+| --- | ---: | ---: | ---: |
+| P1 | 10 | 2 | 2,5 |
+| P2 | 20 | 4 | 6 |
+| P3 | 20 | 2 | 4 |
+| P4 | 10 | 3 | 2 |
+| P5 | 10 | 2 | 3 |
+| P6 | 20 | 4 | 2 |
+| P7 | 10 | 2 | 4 |
+
+El índice mide cuánto peor es una máquina respecto a la más rápida para ese lote. En la máquina más rápida el índice es 0.
+
+$$
+I_{Mk} = \frac{t_{Mk} - t_{\min}}{t_{\min}}
+$$
+
+| | Índice en M1 | Índice en M2 |
+| --- | ---: | ---: |
+| P1 | 0 | 0,25 |
+| P2 | 0 | 0,5 |
+| P3 | 0 | 1 |
+| P4 | 0,5 | 0 |
+| P5 | 0 | 0,5 |
+| P6 | 1 | 0 |
+| P7 | 0 | 1 |
+
+Cada lote se asigna primero a la máquina de índice 0. M1 queda con 12 h y M2 con 4 h, así que M1 está sobrecargada 4 h.
+
+Para descargar M1 se pasa el lote con menor índice en M2, que es P1. La cantidad que se envía es **la menor de estas tres**:
+
+- La sobrecarga de M1, pasada a horas de M2.
+- La carga total del lote que se mueve, pasada a horas de M2.
+- El tiempo libre de M2.
+
+En el primer traslado, 2 h de P1 en M1 son 2,5 h en M2. El menor tope es la carga total de P1, así que se mueve entero. M1 baja a 10 h y M2 sube a 6,5 h.
+
+Se va repitiendo este proceso.
+
+### **Problema de secuenciación**
+
+La secuenciación decide el orden en que se hacen los trabajos en cada centro. Los cuatro algoritmos son:
+
+- Johnson
+- CDS
+- Palmer
+- Jackson

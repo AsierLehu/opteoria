@@ -1,7 +1,3 @@
-# Resumen — Tema 13: TOC — Teoría de las limitaciones
-
-*Fuente: Patxi Ruiz de Arbulo López (2009), **Fundamentos de Diseño de Sistemas Productivos y Planificación de la Producción** (UPV/EHU).*
-
 ## 13.1. Introducción
 
 Finales de los 70: Goldratt, **OPT** (Optimized Production Technology), centrado en **cuellos de botella**. De ahí la **TOC**.
