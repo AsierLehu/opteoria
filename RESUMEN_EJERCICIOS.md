@@ -264,9 +264,22 @@ La estructura queda así. El número entre paréntesis es cuántas unidades hace
 
 ![Estructura de la sierra](img/tema10.png)
 
-Se empieza por el producto final, la sierra, se realiza la planificación MRP y después se baja de nivel. Como no hay stock, la necesidad neta coincide con la necesidad bruta.
+Se empieza por el producto final y se baja de nivel. Cada tabla se rellena en este orden.
 
-**Los lanzamientos de un padre son las necesidades brutas de sus hijos, multiplicadas por la cantidad de la estructura.**
+**Necesidades brutas.** Es el total que se requiere esa semana, a veces será el plan de ventas, otras veces la LO de un componente.
+
+**Necesidades netas.** Se restan las **necesidades brutas menos el stock final del periodo anterior**. Si el resultado es cero o negativo, la necesidad neta es 0.
+
+**Entradas previstas.** Son las unidades de un pedido nuevo que llegan en ese periodo. 
+
+**Stock final.** En la columna Inicial se escribe el stock inicial. En cada periodo:
+
+$$
+\text{Stock final} = \text{stock final anterior} + \text{entradas previstas} - \text{necesidades brutas}
+$$
+
+**Lanzamiento de órdenes.** Son los mismos valores de las entradas previstas, desplazados hacia la izquierda tantos periodos como indique el lead time.
+
 
 **Sierra**
 

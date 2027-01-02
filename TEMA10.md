@@ -39,6 +39,18 @@ $$
 
 - **LO:** lanzamiento de órdenes. Si LT es el lead time, se lanza EP(p) en el periodo **p − LT**.
 
+## Cómo se rellena la tabla
+
+Se empieza por el producto final y se baja de nivel. Cada fila se calcula en este orden.
+
+1. **Necesidades brutas.** En el producto final se copian del plan de entregas. En un componente se suman, para cada padre, los lanzamientos de ese padre multiplicados por la cantidad de la estructura.
+2. **Necesidades netas.** Se restan las necesidades brutas menos el stock final del periodo anterior. Si el resultado es cero o negativo, se pone 0.
+3. **Entradas previstas.** Son las unidades de un pedido nuevo que llegan en ese periodo. Si la necesidad neta es 0, la entrada es 0. Si es mayor, se pide el menor múltiplo del tamaño de lote que cubra esa necesidad.
+4. **Stock final.** En la columna Inicial se escribe el stock inicial. En cada periodo, el stock final es el stock anterior más las entradas previstas menos las necesidades brutas.
+5. **Lanzamiento de órdenes.** Son los mismos valores de las entradas previstas, desplazados hacia la izquierda tantos periodos como indique el lead time.
+
+Los lanzamientos del producto final pasan a ser las necesidades brutas de sus hijos, y el proceso se repite hasta el último nivel.
+
 ## 10.2. Ejemplo
 
 Producto A (nivel 0) se descompone en intermedios (M11, M12, …) y básicos (M31…). Otra vista: **matriz** “hijo × padre” con cantidades.
