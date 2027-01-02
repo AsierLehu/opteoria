@@ -42,7 +42,7 @@ NME = \frac{\sum T_i}{TT}
 $$
 
 
-### **Problema de Equilibrado de lineas de produccion**
+### 🧩 Problema: equilibrado de líneas de producción
 
 Equilibrar una línea es repartir las tareas entre estaciones respetando las precedencias y el tiempo de ciclo. El objetivo es usar el menor número de estaciones y dejar el menor tiempo muerto posible.
 
@@ -86,13 +86,13 @@ S_T = S_{es} + S_g + S_{ev} = S_{es} \times (1 + n + K(1 + n))
 $$
 
 
-### **Problema de superficie de un taller funcional**
+### 🧩 Problema: superficie de un taller funcional
 
 Estos problemas piden cuánta superficie necesita una máquina o un taller en una distribución por secciones. El dato de partida es el suelo que ocupa el equipo. A esa superficie hay que añadir el espacio del operario y del material, y el espacio para circular entre puestos. El resultado es la superficie total que se reserva para ese puesto.
 
 ## Tema 4. Lean manufacturing
 
-### **Problema de diseño de una célula en U**
+### 🧩 Problema: diseño de una célula en U
 
 El problema de este tema es pasar una línea de montaje a una **célula en U**. El flujo es unidad a unidad y no se admiten stocks intermedios. El interior de la U queda libre y solo lo usan las personas. El material se deja y se retira desde fuera, sin entrar en la célula.
 
@@ -100,13 +100,13 @@ NO ME LO HE MIRADO
 
 ## Tema 5. Almacenes
 
-### **Problema de diseño de almacenes**
+### 🧩 Problema: diseño de almacenes
 
 El problema de este tema es el **diseño de almacenes**. Hay que dimensionar el espacio para guardar la mercancía y organizar el flujo de entrada, almacenamiento, preparación de pedidos y salida, de modo que se aproveche la superficie y se reduzca la manipulación.
 
 ## Tema 6. Stocks de demanda independiente
 
-### **Problema de gestión de stocks**
+### 🧩 Problema: gestión de stocks
 
 El problema es decidir **cuánto pedir** y **cuándo pedir** un artículo cuya demanda la marca el mercado. 
 
@@ -164,7 +164,7 @@ Este tema **no tiene ejercicios** en el libro.
 
 ## Tema 8. Planificación de ventas y operaciones
 
-### **Problema de planificación agregada**
+### 🧩 Problema: planificación agregada
 
 El problema es, con un pronóstico de ventas de varios meses, decidir cuánto producir, cuánto personal usar y qué inventario mantener para atender la demanda al menor coste. Se trabaja con familias de productos y con periodos de semanas, meses o trimestres.
 
@@ -202,7 +202,7 @@ Es la más usada. Se cambian la demanda y los recursos según un criterio, por e
 
 ## Tema 9. Programación maestra de la producción
 
-### **Problema de actualización del plan maestro**
+### 🧩 Problema: actualización del plan maestro
 
 Se hace un PMP con el pronóstico, el stock mínimo y el lote. Cada semana el stock es el stock anterior menos el pronóstico, más el lote si esa semana hay PMP. Si el stock fuera a bajar del mínimo, se lanza un lote.
 **IMPORTANTE**: Es extraño por que en los ejercicios del siguiente tema en el PMP se pone el stock anterior menos la prevision por lo que puede quedar negativo, y se pone otra fila que es la de lanzamiento de órdenes.
@@ -227,7 +227,7 @@ Te dicen que en la semana 1 se venden 10 y el pronóstico de las semanas 2 a 6 p
 | Stock actualizado | 10 | 30 | 20 | 10 | 30 | 20 | 5 | 20 | 5 | 20 | 5 | 20 | 5 |
 | PMP actualizado | 0 | 30 | 0 | 0 | 30 | 0 | 0 | 30 | 0 | 30 | 0 | 30 | 0 |
 
-### **Problema de disponible para pedidos**
+### 🧩 Problema: disponible para pedidos
 
 El PMP y el stock se calculan con el máximo entre pronóstico y pedidos, para no entrar en rotura. El DPP, en cambio, solo resta pedidos reales. **Se calcula en el stock inicial o en la semana en que llega un lote: a esas unidades se les restan los pedidos hasta justo antes del siguiente lote**. 
 
@@ -246,7 +246,7 @@ El DPP de la semana 1 es 56 − 24 − 23 = 9: esas 9 unidades pueden compromete
 
 ## Tema 10. MRP: Material Requirements Planning
 
-### **Problema de MRP**
+### 🧩 Problema: MRP
 
 Una empresa recibe un pedido de 70 sierras para entregarlas en la semana 9. No hay inventarios. Hay que dibujar la lista de materiales y decir cuándo y en qué cantidad se lanzan las órdenes de fabricación y de compra.
 
@@ -325,7 +325,7 @@ Esta tabla junta el lanzamiento de órdenes de cada artículo. Sierra, A, B y C 
 
 ## Tema 11. Planificación de la capacidad
 
-### **Problema de MRP y cargas de trabajo. Importante**
+### 🧩 Problema: MRP y cargas de trabajo
 
 EJEMPLO PAGINA 192
 
@@ -374,7 +374,7 @@ La carga más alta cae en la semana 2, en los tres puestos. El puesto 152 es el 
 
 ## Tema 12. Programación de la producción
 
-### **Problema de asignación por índices con partición de órdenes**
+### 🧩 Problema: asignación por índices con partición de órdenes
 
 Se mecanizan 7 lotes en una jornada de 8 h. Cualquier lote puede hacerse en M1 o en M2, y se permite partir órdenes. Hay que asignar la carga y ver si hace falta un turno extra.
 
@@ -416,11 +416,28 @@ En el primer traslado, 2 h de P1 en M1 son 2,5 h en M2. El menor tope es la carg
 
 Se va repitiendo este proceso.
 
-### **Problema de secuenciación**
+### 🧩 Problema: secuenciación
 
-La secuenciación decide el orden en que se hacen los trabajos en cada centro. Los cuatro algoritmos son:
+La secuenciación decide el orden de los trabajos para reducir el **Cmax**. Cada método sirve para un tipo distinto de taller.
 
-- Johnson
-- CDS
-- Palmer
-- Jackson
+#### 1. Johnson — flujo con dos máquinas
+
+Para piezas que pasan primero por M1 y luego por M2, busca el menor tiempo restante: si está en M1, coloca la pieza al principio; si está en M2, al final. Repite; es óptimo para minimizar el Cmax.
+
+#### 2. CDS — flujo con más de dos máquinas
+
+Para flujo con más de dos máquinas, crea para cada `k = 1, …, M−1` dos tiempos ficticios (suma de las primeras `k` y de las últimas `k` máquinas), aplica Johnson y calcula el Cmax real. Elige el menor; es una heurística.
+
+#### 3. Palmer — flujo con más de dos máquinas
+
+Para flujo con varias máquinas, calcula el índice de cada pieza y ordénalas de mayor a menor:
+
+$$
+SI_i = \sum_{j=1}^{M} (M - 2j + 1)\, P_{ij}
+$$
+
+`Pᵢⱼ` es el tiempo de la pieza `i` en la máquina `j`. Es una heurística, no garantiza el óptimo.
+
+#### 4. Jackson — taller general con dos máquinas
+
+Para job shop de dos máquinas, agrupa los trabajos según su ruta: `{A}` solo M1, `{B}` solo M2, `{AB}` M1→M2 y `{BA}` M2→M1. Ordena `{AB}` con Johnson normal y `{BA}` con tiempos invertidos; secuencia M1 como AB–A–BA y M2 como BA–B–AB. Es óptimo para minimizar el Cmax.
