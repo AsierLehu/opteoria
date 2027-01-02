@@ -323,7 +323,54 @@ Esta tabla junta el lanzamiento de órdenes de cada artículo. Sierra, A, B y C 
 | E | 0 | 0 | 420 | 420 | 0 | 0 | 0 | 0 |
 | F | 210 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-## TEMA 11: FALTA
+## Tema 11. Planificación de la capacidad
+
+### **Problema de MRP y cargas de trabajo. Importante**
+
+EJEMPLO PAGINA 192
+
+Este ejercicio junta el MRP del tema 10 con la carga del CRP. Primero se calculan los lanzamientos de cada artículo. Después, la carga de un puesto en una semana es la suma de cada lanzamiento multiplicado por el tiempo total unitario de ese artículo en ese puesto. El tiempo total unitario es la preparación repartida más el tiempo de ejecución.
+
+(Me he saltado la parte de calcular LO de cada componente)
+**Tabla de Lanzamientos de los diferentes componentes**
+
+| Semana | A | B | C | K | M | L |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 200 | 0 | 200 | 100 | 0 | 600 |
+| 2 | 400 | 200 | 400 | 800 | 300 | 600 |
+| 3 | 200 | 200 | 300 | 800 | 0 | 840 |
+| 4 | 400 | 0 | 300 | 0 | 210 | 600 |
+| 5 | 400 | 100 | 0 | 0 | 0 | 0 |
+| 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**Cargas.** Primero se monta la tabla de tiempos totales unitarios (realmente es copiar por que nos las dan en el enunciado, tomamos el total/unidad). 
+
+| Componente | Puesto 101 | Puesto 141 | Puesto 152 |
+| --- | ---: | ---: | ---: |
+| A | 0 | 0,410 | 0,830 |
+| B | 0 | 0,626 | 0 |
+| C | 0,105 | 0 | 0,274 |
+| K | 0,182 | 0,097 | 0 |
+| M | 0 | 0 | 0,521 |
+| L | 0 | 0,162 | 0 |
+
+La carga sale de **multiplicar las dos tablas**. 
+
+En la semana 1, el puesto 101 carga 200 × 0,105 + 100 × 0,182 = 39,20, porque solo se lanzan C y K. 
+
+**Resultado**:
+
+| Semana | Puesto 101 | Puesto 141 | Puesto 152 |
+| --- | ---: | ---: | ---: |
+| 1 | 39,20 | 188,90 | 220,80 |
+| 2 | 187,60 | 464,00 | 597,90 |
+| 3 | 177,10 | 420,88 | 248,20 |
+| 4 | 31,50 | 261,20 | 523,61 |
+| 5 | 0,00 | 226,60 | 332,00 |
+| 6 | 0,00 | 0,00 | 0,00 |
+| Total | 435,40 | 1561,58 | 1922,51 |
+
+La carga más alta cae en la semana 2, en los tres puestos. El puesto 152 es el que más tiempo acumula en total, y el 101 el que menos. 
 
 ## Tema 12. Programación de la producción
 

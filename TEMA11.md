@@ -5,7 +5,7 @@ El PMP hay que **comprobarlo** con los recursos. Cuatro métodos:
 - Factores globales.
 - Listas de capacidad.
 - Perfiles de recursos.
-- **CRP** (Capacity Requirements Planning) = **MRP II**.
+- **CRP** (Capacity Requirements Planning) = **MRP II**. **ESTE ES EL QUE ENTRA**
 
 El mejor es el **CRP**. *(Factores globales y listas de capacidad: no entran.)*
 
